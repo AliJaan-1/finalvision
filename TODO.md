@@ -1,0 +1,11 @@
+- [x] Fix undefined variable $fabrics error in admin dashboard
+  - [x] Add Fabric model import to AdminController.php
+  - [x] Fetch fabrics data in AdminController index method
+  - [x] Add fabrics to compact() statement
+- [x] Remove Per Yd/Panel input from fabric form and add Total Amount to table
+  - [x] Remove Per Yd/Panel input field from dashboard.blade.php form
+  - [x] Add Total Amount column to fabric table headers
+  - [x] Add total_amount_unit5 data to table rows
+- [x] Update total amount calculation in FabricController to match provided Excel formula
+  - [x] Implement the IF conditions for Alternate, Panel Work, and Sheet Work
+  - [x] Calculate total amount as (qty/1000) * multiplier * rate based on category and design stitch
