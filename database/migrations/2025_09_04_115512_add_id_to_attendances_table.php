@@ -8,7 +8,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('attendances', function (Blueprint $table) {
-            $table->id()->first(); // Adds "id" as BIGINT AUTO_INCREMENT PRIMARY KEY
+            $table->id()->first();
         });
     }
 

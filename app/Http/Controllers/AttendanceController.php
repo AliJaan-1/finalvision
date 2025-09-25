@@ -212,7 +212,6 @@ public function update(Request $request, $id)
                 $shiftEnd   = Carbon::parse($attendance->date . ' 20:00:00');
         }
 
-        // Case 1: No IN/OUT
         if (!$timeIn && !$timeOut) {
             $isSunday = Carbon::parse($attendance->date)->dayOfWeek === 0;
 
@@ -232,7 +231,6 @@ public function update(Request $request, $id)
             $attendance->is_late = false;
             $attendance->is_overtime = false;
         }
-        // Case 2: Only IN (no OUT)
         elseif ($timeIn && !$timeOut) {
             $attendance->time_in = $timeIn->format('H:i:s');
             $attendance->time_out = null;
@@ -242,7 +240,6 @@ public function update(Request $request, $id)
             $attendance->is_overtime = false;
             $attendance->salary_deduct = false;
         }
-        // Case 3: Only OUT (no IN)
         elseif (!$timeIn && $timeOut) {
             $attendance->time_in = null;
             $attendance->time_out = $timeOut->format('H:i:s');
@@ -252,7 +249,6 @@ public function update(Request $request, $id)
             $attendance->is_overtime = false;
             $attendance->salary_deduct = false;
         }
-        // Case 4: Both IN and OUT
         else {
             if ($timeOut->lt($timeIn)) $timeOut->addDay();
             $minutes = $timeOut->diffInMinutes($timeIn);

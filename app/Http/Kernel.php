@@ -46,10 +46,7 @@ class Kernel extends HttpKernel
     ];
 
     /**
-     * The application's route middleware.
-     *
-     * These middleware may be assigned to groups or used individually.
-     *
+     * The application's route middleware.     *
      * @var array<string, class-string|string>
      */
     protected $routeMiddleware = [
@@ -63,6 +60,11 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
 
-        'isAdmin' => \App\Http\Middleware\IsAdmin::class,
+        'role' => \App\Http\Middleware\RoleMiddleware::class,
+'isAdmin' => \App\Http\Middleware\IsAdmin::class,
     ];
 }
+
+
+
+

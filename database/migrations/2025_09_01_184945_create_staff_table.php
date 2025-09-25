@@ -21,13 +21,12 @@ return new class extends Migration
     $table->date('joining_date');
     $table->date('end_date')->nullable();
 
-    // Shift as enum with 4 types
     $table->enum('shift', ['day_08_20', 'night_20_08', 'day_09_18', 'day_10_19'])->default('day_08_20');
 
     
     $table->string('designation');
     $table->decimal('salary', 10, 2);
-    $table->decimal('salary_deducted', 10, 2)->default(0); // ye nayi column add krdia
+    $table->decimal('salary_deducted', 10, 2)->default(0);
     $table->timestamps();
 });
 

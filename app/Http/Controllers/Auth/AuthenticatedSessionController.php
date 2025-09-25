@@ -17,44 +17,42 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login'); // Breeze default login form
+        return view('auth.login');
     }
 
     /**
      * Handle an incoming authentication request.
      */
-    public function store(Request $request): RedirectResponse
-    {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+   public function store(Request $request): RedirectResponse
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        $user = User::where('email', $request->email)->first();
+    $user = User::where('email', $request->email)->first();
 
-        // Invalid credentials
-        if (!$user || !Hash::check($request->password, $user->password)) {
-            return back()->withErrors(['email' => 'Invalid credentials']);
-        }
+    if (!$user || !Hash::check($request->password, $user->password)) {
+        return back()->withErrors(['email' => 'Invalid credentials']);
+    }
 
-        // Pending staff cannot login
-        if ($user->role == 'staff' && $user->status == 'pending') {
-            return back()->withErrors(['email' => 'Your account is pending approval']);
-        }
+    if ($user->role == 'staff' && $user->status == 'pending') {
+        return back()->withErrors(['email' => 'Your account is pending approval']);
+    }
 
-        // Login user
-        Auth::login($user);
+    Auth::login($user);
+    $request->session()->regenerate();
 
-        // Role-based redirection
-        if ($user->role == 'admin') {
-            return redirect('/admin/dashboard');
-        } elseif ($user->role == 'staff') {
-            return redirect('/admin/dashboard'); // normal staff panel
-        } else {
+    switch ($user->role) {
+        case 'admin':
+            return redirect()->route('admin.dashboard');
+        case 'staff':
+            return redirect()->route('staff.dashboard');
+        default:
             Auth::logout();
             return back()->withErrors(['email' => 'Role not recognized']);
-        }
     }
+}
 
     /**
      * Destroy an authenticated session.

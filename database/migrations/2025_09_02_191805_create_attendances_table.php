@@ -12,12 +12,12 @@ return new class extends Migration
    public function up()
 {
   Schema::create('attendances', function (Blueprint $table) {
-    $table->string('staff_id'); // same as staff table
+    $table->string('staff_id'); 
     $table->date('date');
     $table->time('time_in')->nullable();
     $table->time('time_out')->nullable();
     $table->decimal('working_hours', 5, 2)->nullable();
-    $table->string('status')->default('absent'); // absent/present/leave
+    $table->string('status')->default('absent');
     $table->boolean('is_late')->default(false);
     $table->boolean('is_overtime')->default(false);
     $table->timestamps();

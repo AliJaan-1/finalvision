@@ -1,0 +1,16 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container mt-5">
+
+    <!-- Welcome -->
+    <div class="mb-4 text-center">
+        <h2 class="fw-bold">👋 Welcome, {{ $staff->name }}</h2>
+        <p class="text-muted">Here’s your attendance and salary details</p>
+    </div>
+
+    <!-- Filter Form -->
+    <form method="GET" action="{{ route('staff.dashboard') }}" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Select Month</label>
+ 

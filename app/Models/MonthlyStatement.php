@@ -9,13 +9,13 @@ class MonthlyStatement extends Model
     use HasFactory;
 
     protected $fillable = [
-        'total_profit',
-        'rent',
-        'miscellaneous',
-        'salaries',
-        'thread',
-        'electricity',
-        'calendar',
-        'final_total',
+        'rent_expense',
+        'miscellaneous_expense',
+        'salaries_expense',
+        'thread_expense',
+        'electricity_expense',
+        'calendar_expense',
+        'total_expenses',
+        'category',
     ];
 }

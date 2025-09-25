@@ -20,17 +20,14 @@ class StaffController extends Controller
             });
         }
 
-        // Shift filter
         if ($request->filled('shift')) {
             $query->where('shift', $request->shift);
         }
 
-        // Date range filter
         if ($request->filled('from_date') && $request->filled('to_date')) {
             $query->whereBetween('joining_date', [$request->from_date, $request->to_date]);
         }
 
-        // Paginated staff list
         $staff = $query->orderBy('created_at', 'desc')->paginate(10);
 
         return view('admin.staff.index', compact('staff'));
@@ -90,15 +87,20 @@ class StaffController extends Controller
         return view('admin.staff.create');
     }
 
- public function store(Request $request)
+public function store(Request $request)
 {
     $request->validate([
-        'staff_id' => 'required|unique:staff,staff_id',
-        'full_name' => 'required|string',
-        'phone' => 'required',
-        'designation' => 'required',
-        'salary' => 'required|numeric',
-        'image' => 'nullable|image|max:2048',
+        'staff_id'   => 'required|unique:staff,staff_id',
+        'full_name'  => 'required|string|unique:staff,full_name',
+        'cnic'       => 'required|unique:staff,cnic',
+        'phone'      => 'required',
+        'designation'=> 'required',
+        'salary'     => 'required|numeric',
+        'image'      => 'nullable|image|max:2048',
+    ], [
+        'staff_id.unique'  => 'This Staff ID is already registered.',
+        'full_name.unique' => 'This Name is already registered.',
+        'cnic.unique'      => 'This CNIC is already registered.',
     ]);
 
     $staff = new Staff();
@@ -119,9 +121,10 @@ class StaffController extends Controller
 
     $staff->save();
 
-    return redirect()->route('admin.dashboard', ['active_section' => 'staff-details'])
+    return redirect()->route('admin.dashboard', ['active_section' => 'staff-register'])
                      ->with('success', 'Staff added successfully!');
 }
+
 
 
 
@@ -154,7 +157,7 @@ class StaffController extends Controller
 
         $staff->update($data);
 
-        return redirect()->route('admin.dashboard', ['active_section' => 'staff-details'])
+        return redirect()->route('admin.dashboard', ['active_section' => 'staff-register'])
                          ->with('success', 'Staff updated successfully!');
     }
 

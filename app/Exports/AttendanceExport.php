@@ -24,7 +24,6 @@ class AttendanceExport implements FromCollection, WithHeadings
     {
         $query = Attendance::query();
 
-        // Apply filters if request is provided
         if ($this->request) {
             if ($this->request->filled('staff_id')) {
                 $query->where('staff_id', $this->request->staff_id);
